@@ -13,35 +13,37 @@
   --text-secondary:#d1d5db;
 
   /* Customizable Display & Layout Variables */
-  --top-split: 50;
-  --bottom-split: 50;
-  --jp-font-size: 22px;
-  --jp-line-height: 1.9;
-  --jp-letter-spacing: 0.06em;
-  --jp-box-width: 94%;
-  --jp-box-height: 88%;
-  --jp-box-padding: 14px;
+  --top-split: 78;
+  --bottom-split: 22;
+
+  --jp-font-size: 17px;
+  --furi-size: 45%;
+  --jp-line-height: 1.35;
+  --jp-letter-spacing: 0.12em;
+  --jp-box-width: 95%;
+  --jp-box-height: 97%;
+  --jp-box-padding: 3px;
   --jp-valign: center;
   --jp-text-align: start;
   --jp-margin-left: auto;
-  --jp-margin-right: auto;
+  --jp-margin-right: 0;
   --jp-box-bg: #0f172a;
   --jp-box-border: #1e293b;
-  --furi-size: 50%;
 
-  --en-font-size: 16px;
-  --en-line-height: 1.5;
-  --en-text-align: center;
-  --en-valign: center;
+  --en-font-size: 14px;
+  --en-line-height: 1.45;
+  --en-text-align: left;
+  --en-valign: flex-start;
   --en-max-width: 94%;
   --en-pad-x: 12px;
   --en-pad-y: 8px;
 
-  --btn-pad-y: 13px;
+  --btn-rail-width: 74px;
+  --btn-pad-y: 14px;
   --btn-row-gap: 12px;
-  --btn-col-gap: 32vw;
   --btn-font-size: 16px;
-  --btn-opacity: 0.5;
+  --btn-opacity: 0.60;
+  --btn-rail-valign: center;
 }
 
 body{font-family:'Inter',sans-serif;background-color:var(--bg-primary);color:var(--text-primary);overflow:hidden; display:flex; flex-direction:column; height:100vh; height:100dvh;}
@@ -69,12 +71,12 @@ body{font-family:'Inter',sans-serif;background-color:var(--bg-primary);color:var
   scrollbar-width: none;
 }
 #tab-controls::-webkit-scrollbar { display: none; }
-.tab-btn{padding:0.4rem 0.75rem;color:var(--text-secondary);font-weight:600;font-size:0.8rem;border-bottom:2px solid transparent;outline:none; flex-shrink:0;}
+.tab-btn{padding:0.4rem 0.6rem;color:var(--text-secondary);font-weight:600;font-size:0.78rem;border-bottom:2px solid transparent;outline:none; flex-shrink:0;}
 .tab-btn.active{color:var(--text-primary);border-bottom-color:#4f46e5}
 .tab-content{flex:1; min-height:0; overflow-y:auto; background-color:#000000;}
 #flashcard-container { overflow: hidden; height: 100%; }
 
-#session-tools { flex-shrink: 0; display: flex; align-items: center; gap: 0.5rem; padding-left: 0.5rem; }
+#session-tools { flex-shrink: 0; display: flex; align-items: center; gap: 0.5rem; padding-left: 0.4rem; }
 
 /* Ruby / Furigana Styling */
 ruby {
@@ -98,28 +100,30 @@ rt {
   display: none;
 }
 
-/* Split Study Areas */
-#main-sentence-area {
+/* Main Upper Workspace: Left Sentence Box + Right Vertical Button Rail */
+#upper-workspace {
   flex: var(--top-split) 1 0%;
   min-height: 0;
   width: 100%;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden;
-  position: relative;
-}
-#sentence-stage {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.35rem;
   overflow: hidden;
 }
 
-/* Top Section: Vertical Right-to-Left Japanese Sentence Box */
+#main-sentence-area {
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
 #japanese-sentence-box {
   width: var(--jp-box-width);
   height: var(--jp-box-height);
@@ -127,7 +131,7 @@ rt {
   display: flex;
   align-items: var(--jp-valign);
   padding: var(--jp-box-padding);
-  border-radius: 1rem;
+  border-radius: 0.9rem;
   background-color: var(--jp-box-bg);
   border: 1px solid var(--jp-box-border);
   overflow-x: auto;
@@ -151,7 +155,60 @@ rt {
   word-break: break-word;
 }
 
-/* Bottom Section: English Left-to-Right Top-Down Translation */
+/* Right Side Vertical Grading Rail (Best -> Worst) */
+#card-controls {
+  flex: 0 0 var(--btn-rail-width);
+  width: var(--btn-rail-width);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: var(--btn-rail-valign);
+  padding: 0.2rem 0;
+  margin-right: -0.5rem;
+}
+
+#grading-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--btn-row-gap);
+  width: 100%;
+}
+#card-controls.rail-stretch #grading-buttons {
+  height: 100%;
+}
+#card-controls.rail-stretch .grade-btn {
+  flex: 1;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.grade-btn {
+  color: #ffffff;
+  font-weight: 800;
+  padding: var(--btn-pad-y) 0.35rem var(--btn-pad-y) 0.5rem;
+  border-radius: 1.35rem 0 0 1.35rem;
+  font-size: var(--btn-font-size);
+  line-height: 1;
+  transition: transform 0.1s ease, filter 0.1s ease, opacity 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  opacity: var(--btn-opacity);
+}
+.grade-btn:active{ transform: scale(0.95); opacity: 0.9; }
+.grade-btn-pop { transform: scale(1.06); filter: brightness(1.3); opacity: 0.95; }
+
+/* Grading Button Colors */
+.grade-1 { background-color: #e02121; color: #ffffff; }
+.grade-2 { background-color: #fc932c; color: #ffffff; }
+.grade-3 { background-color: #ffd792; color: #000000; }
+.grade-4 { background-color: #5332c0; color: #ffffff; }
+.grade-5 { background-color: #21c7e0; color: #ffffff; }
+.grade-6 { background-color: #4aec69; color: #ffffff; }
+
+/* Bottom Strip: English Translation (LTR Top-Down) */
 #bottom-section {
   flex: var(--bottom-split) 1 0%;
   min-height: 0;
@@ -161,7 +218,7 @@ rt {
   align-items: center;
   justify-content: var(--en-valign);
   overflow: hidden;
-  padding: var(--en-pad-y) 0;
+  padding: var(--en-pad-y) 0 calc(var(--en-pad-y) + env(safe-area-inset-bottom));
   box-sizing: border-box;
 }
 #english-translation {
@@ -182,6 +239,10 @@ rt {
   box-sizing: border-box;
 }
 
+#show-answer-btn {
+  margin: auto 0;
+}
+
 #english-translation[contenteditable="true"],
 #japanese-sentence[contenteditable="true"] {
   outline: none;
@@ -190,52 +251,6 @@ rt {
   border-radius: 6px;
   padding: 0.5rem;
 }
-
-/* 6-Button Grid - Edge-Aligned Layout */
-#card-controls {
-  flex: 0 0 auto;
-  width: 100%;
-  padding: 0.35rem 0;
-}
-#grading-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--btn-col-gap);
-  row-gap: var(--btn-row-gap);
-  width: calc(100% + 4rem);
-  margin-left: -2rem;
-  margin-right: -2rem;
-  padding: 0;
-}
-
-.grade-btn {
-  color: #ffffff;
-  font-weight: 800;
-  padding: var(--btn-pad-y) 0.5rem;
-  border-radius: 1.5rem;
-  font-size: var(--btn-font-size);
-  line-height: 1;
-  transition: transform 0.1s ease, filter 0.1s ease, opacity 0.1s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
-  width: 100%;
-  opacity: var(--btn-opacity);
-}
-.grade-btn-left { margin-left: -1.75rem; }
-.grade-btn-right { margin-right: -1.75rem; }
-
-.grade-btn:active{ transform: scale(0.95); opacity: 0.85; }
-.grade-btn-pop { transform: scale(1.08); filter: brightness(1.3); opacity: 0.9; }
-
-/* Grading Button Colors */
-.grade-1 { background-color: #e02121; color: #ffffff; }
-.grade-2 { background-color: #fc932c; color: #ffffff; }
-.grade-3 { background-color: #ffd792; color: #000000; }
-.grade-4 { background-color: #5332c0; color: #ffffff; }
-.grade-5 { background-color: #21c7e0; color: #ffffff; }
-.grade-6 { background-color: #4aec69; color: #ffffff; }
 
 .btn-neutral{background:#1e293b;color:var(--text-primary);font-weight:600; padding: 0.4rem 0.8rem; border-radius: 0.5rem; font-size: 0.85rem; cursor: pointer;}
 .btn-neutral:hover{background:#334155}
@@ -249,7 +264,7 @@ rt {
 
 /* Settings Controls & Live Preview */
 .seg-group { display: flex; gap: 0.25rem; background: #0f172a; border: 1px solid #1e293b; padding: 0.2rem; border-radius: 0.5rem; }
-.seg-btn { flex: 1; padding: 0.4rem 0.5rem; border-radius: 0.35rem; font-size: 0.75rem; font-weight: 600; color: #94a3b8; transition: background 0.15s, color 0.15s; }
+.seg-btn { flex: 1; padding: 0.4rem 0.35rem; border-radius: 0.35rem; font-size: 0.73rem; font-weight: 600; color: #94a3b8; transition: background 0.15s, color 0.15s; }
 .seg-btn.active { background: #4f46e5; color: #ffffff; }
 .range-slider { width: 100%; accent-color: #6366f1; height: 1.5rem; cursor: pointer; }
 .setting-row { display: flex; flex-direction: column; gap: 0.2rem; }
@@ -257,18 +272,30 @@ rt {
 .setting-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: #818cf8; }
 
 #layout-preview-shell {
-  height: 220px;
+  height: 240px;
   background: #000000;
   border: 1px solid #334155;
   border-radius: 0.75rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 0.4rem;
+  padding: 0.35rem 0 0.35rem 0.35rem;
 }
-#preview-top {
+#layout-preview-shell.is-hidden {
+  display: none;
+}
+#preview-upper {
   flex: var(--top-split) 1 0%;
   min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.25rem;
+  overflow: hidden;
+}
+#preview-left {
+  flex: 1 1 0%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -281,7 +308,7 @@ rt {
   padding: var(--jp-box-padding);
   background: var(--jp-box-bg);
   border: 1px solid var(--jp-box-border);
-  border-radius: 0.65rem;
+  border-radius: 0.6rem;
   display: flex;
   align-items: var(--jp-valign);
   overflow-x: auto;
@@ -302,17 +329,31 @@ rt {
   color: var(--text-primary);
   white-space: pre-wrap;
 }
-#preview-mid {
-  flex: 0 0 auto;
+#preview-right {
+  flex: 0 0 calc(var(--btn-rail-width) * 0.65);
   display: flex;
-  justify-content: space-between;
-  padding: 0.25rem 0;
+  flex-direction: column;
+  justify-content: var(--btn-rail-valign);
   opacity: var(--btn-opacity);
 }
+#preview-rail {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--btn-row-gap) * 0.45);
+  width: 100%;
+}
+#preview-right.rail-stretch #preview-rail {
+  height: 100%;
+}
+#preview-right.rail-stretch .preview-pill {
+  flex: 1;
+  height: auto;
+}
 .preview-pill {
-  width: 28%;
-  height: 8px;
-  border-radius: 9999px;
+  width: 100%;
+  height: calc(var(--btn-pad-y) * 1.15);
+  min-height: 10px;
+  border-radius: 9999px 0 0 9999px;
 }
 #preview-bottom {
   flex: var(--bottom-split) 1 0%;
@@ -322,7 +363,7 @@ rt {
   align-items: center;
   justify-content: var(--en-valign);
   overflow: hidden;
-  padding: var(--en-pad-y) 0;
+  padding: calc(var(--en-pad-y) * 0.6) 0.35rem calc(var(--en-pad-y) * 0.6) 0;
   box-sizing: border-box;
 }
 #preview-en-text {
@@ -338,9 +379,17 @@ rt {
   box-sizing: border-box;
 }
 
-#previous-card-box { width: 100%; max-width: 420px; background: #0f172a; border-radius: 0.5rem; padding: 0.35rem 0.65rem; margin-bottom: 0.35rem; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border: 1px solid #1e293b; opacity: 0; transition: opacity 0.3s ease; flex-shrink: 0; }
-#previous-sentence { font-size: 0.82rem; font-weight: 500; line-height: 1.2; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; text-align: left; }
-.score-display { font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; flex-shrink: 0; }
+#card-header-strip {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  margin-bottom: 0.25rem;
+}
+#previous-card-box { width: 100%; background: #0f172a; border-radius: 0.5rem; padding: 0.3rem 0.6rem; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border: 1px solid #1e293b; opacity: 0; transition: opacity 0.3s ease; flex-shrink: 0; }
+#previous-sentence { font-size: 0.8rem; font-weight: 500; line-height: 1.2; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; text-align: left; }
+.score-display { font-size: 0.74rem; font-weight: 600; display: flex; align-items: center; flex-shrink: 0; }
 .delta-positive { color: #22c55e; }
 .delta-negative { color: #ef4444; }
 .delta-neutral { color: #9ca3af; }
@@ -381,7 +430,7 @@ rt {
   </nav>
 
   <div id="session-tools">
-    <span class="text-[10px] font-mono font-bold text-indigo-400 bg-indigo-950/80 border border-indigo-800/60 px-1.5 py-0.5 rounded flex-shrink-0">v3.2</span>
+    <span class="text-[10px] font-mono font-bold text-indigo-400 bg-indigo-950/80 border border-indigo-800/60 px-1.5 py-0.5 rounded flex-shrink-0">v3.3</span>
   </div>
 </div>
 
@@ -391,7 +440,7 @@ rt {
       <h2 class="mt-4 text-xl text-gray-300 font-bold">No sentences in deck.</h2>
       <p class="mt-2 text-sm text-gray-400 max-w-xs">Attempting to auto-fetch from GitHub... If this message remains, please import <strong class="text-gray-300">sentences.txt</strong> manually in the Data tab.</p>
     </div>
-    <div id="session-complete-message" class="hidden flex flex-col items-center justify-center h-full text-center p-6">
+    <div id="session-complete-message" class="hidden flex-col items-center justify-center h-full text-center p-6">
       <h2 class="mt-4 text-2xl font-bold text-gray-100">Hand Complete!</h2>
       <p class="text-gray-400 mt-2">All due sentences have been studied.</p>
     </div>
@@ -400,8 +449,8 @@ rt {
 
       <div class="flex flex-col flex-1 w-full items-center justify-between min-h-0" id="card-touch-zone">
 
-        <!-- TOP HALF: Previous Card + Vertical Right-to-Left Japanese Sentence -->
-        <div id="main-sentence-area">
+        <!-- TOP STATUS STRIP: Previous Card + Current Score -->
+        <div id="card-header-strip">
           <div id="previous-card-box" class="hidden">
             <div id="previous-sentence" class="font-jp"></div>
             <div class="score-display">
@@ -409,38 +458,40 @@ rt {
               <span class="mx-1">(Score: <span id="previous-score" class="font-mono"></span>)</span>
             </div>
           </div>
+          <h4 id="current-score-display" class="font-semibold text-[11px] mt-1 text-gray-400 hidden"></h4>
+        </div>
 
-          <h4 id="current-score-display" class="font-semibold text-xs mb-1 text-gray-400 flex-shrink-0 hidden"></h4>
-
-          <div id="sentence-stage">
+        <!-- MAIN WORKSPACE: Left Vertical Sentence Box + Right Vertical Button Rail -->
+        <div id="upper-workspace">
+          <!-- LEFT: Vertical Right-to-Left Japanese Sentence -->
+          <div id="main-sentence-area">
             <div id="japanese-sentence-box">
               <p id="japanese-sentence" class="font-jp font-medium"></p>
             </div>
+            <button id="delete-card-btn" class="absolute top-1 left-1 btn-neutral text-white hidden">Delete</button>
           </div>
 
-          <button id="delete-card-btn" class="absolute top-0 right-0 mt-1 mr-1 btn-neutral text-white hidden">Delete</button>
+          <!-- RIGHT: Grading Buttons (Best -> Worst) -->
+          <div id="card-controls">
+            <div id="grading-buttons">
+              <button data-grade="6" class="grade-btn grade-6"><span data-delta-label="6">+4</span></button>
+              <button data-grade="5" class="grade-btn grade-5"><span data-delta-label="5">+1.50</span></button>
+              <button data-grade="4" class="grade-btn grade-4"><span data-delta-label="4">+0.40</span></button>
+              <button data-grade="3" class="grade-btn grade-3"><span data-delta-label="3">-0.40</span></button>
+              <button data-grade="2" class="grade-btn grade-2"><span data-delta-label="2">-1.50</span></button>
+              <button data-grade="1" class="grade-btn grade-1"><span data-delta-label="1">-4</span></button>
+            </div>
+
+            <div id="edit-controls" class="hidden mt-2 flex flex-col items-center gap-1">
+              <button id="edit-translation-btn" class="btn-neutral px-2 py-1 rounded-lg text-xs font-semibold">Edit</button>
+              <button id="save-translation-btn" class="btn-neutral px-2 py-1 rounded-lg text-xs font-semibold hidden">Save</button>
+            </div>
+          </div>
         </div>
 
-        <!-- MIDDLE: 6-Button Grading Grid -->
-        <div id="card-controls">
-          <div id="grading-buttons">
-            <button data-grade="1" class="grade-btn grade-1 grade-btn-left"><span data-delta-label="1">-4</span></button>
-            <button data-grade="6" class="grade-btn grade-6 grade-btn-right"><span data-delta-label="6">+4</span></button>
-            <button data-grade="2" class="grade-btn grade-2 grade-btn-left"><span data-delta-label="2">-1.50</span></button>
-            <button data-grade="5" class="grade-btn grade-5 grade-btn-right"><span data-delta-label="5">+1.50</span></button>
-            <button data-grade="3" class="grade-btn grade-3 grade-btn-left"><span data-delta-label="3">-0.40</span></button>
-            <button data-grade="4" class="grade-btn grade-4 grade-btn-right"><span data-delta-label="4">+0.40</span></button>
-          </div>
-
-          <div id="edit-controls" class="hidden mt-2 flex items-center justify-center space-x-2">
-            <button id="edit-translation-btn" class="btn-neutral px-3 py-1.5 rounded-lg text-xs font-semibold">Edit</button>
-            <button id="save-translation-btn" class="btn-neutral px-3 py-1.5 rounded-lg text-xs font-semibold hidden">Save</button>
-          </div>
-        </div>
-
-        <!-- BOTTOM HALF: Show Answer Button / Single English Translation -->
+        <!-- BOTTOM STRIP: Show Answer Button / English Translation -->
         <div id="bottom-section">
-          <button id="show-answer-btn" class="btn-neutral w-full max-w-xs py-4 rounded-xl font-bold text-lg shadow-lg bg-indigo-600 hover:bg-indigo-500 text-white opacity-50 active:opacity-85 transition-opacity">Tap to Show Answer</button>
+          <button id="show-answer-btn" class="btn-neutral w-full max-w-xs py-3 rounded-xl font-bold text-base shadow-lg bg-indigo-600 hover:bg-indigo-500 text-white opacity-55 active:opacity-85 transition-opacity">Tap to Show Answer</button>
           <div id="english-translation" class="hidden"></div>
         </div>
 
@@ -461,14 +512,22 @@ rt {
         </div>
       </div>
       <div id="layout-preview-shell">
-        <div id="preview-top">
-          <div id="preview-jp-box">
-            <p id="preview-jp-text" class="font-jp font-medium"></p>
+        <div id="preview-upper">
+          <div id="preview-left">
+            <div id="preview-jp-box">
+              <p id="preview-jp-text" class="font-jp font-medium"></p>
+            </div>
           </div>
-        </div>
-        <div id="preview-mid">
-          <span class="preview-pill grade-1"></span>
-          <span class="preview-pill grade-6"></span>
+          <div id="preview-right">
+            <div id="preview-rail">
+              <span class="preview-pill grade-6"></span>
+              <span class="preview-pill grade-5"></span>
+              <span class="preview-pill grade-4"></span>
+              <span class="preview-pill grade-3"></span>
+              <span class="preview-pill grade-2"></span>
+              <span class="preview-pill grade-1"></span>
+            </div>
+          </div>
         </div>
         <div id="preview-bottom">
           <div id="preview-en-text">I am practicing reading Japanese sentences vertically. Let's keep going a little bit every day.</div>
@@ -480,7 +539,7 @@ rt {
     <div class="space-y-6">
       <!-- Japanese Text Section -->
       <section class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3.5">
-        <h3 class="text-sm font-bold text-gray-100 uppercase tracking-wide">Japanese Sentence (Top)</h3>
+        <h3 class="text-sm font-bold text-gray-100 uppercase tracking-wide">Japanese Sentence (Left)</h3>
 
         <div class="setting-row">
           <label class="setting-label"><span>Font Size</span><span id="val-jp-font-size" class="setting-val"></span></label>
@@ -503,7 +562,7 @@ rt {
 
         <div class="setting-row">
           <label class="setting-label"><span>Column Spacing (Line Height)</span><span id="val-jp-line-height" class="setting-val"></span></label>
-          <input type="range" id="disp-jp-line-height" min="1.2" max="2.8" step="0.05" class="range-slider">
+          <input type="range" id="disp-jp-line-height" min="1.15" max="2.6" step="0.05" class="range-slider">
         </div>
 
         <div class="setting-row">
@@ -512,13 +571,13 @@ rt {
         </div>
 
         <div class="setting-row">
-          <label class="setting-label"><span>Box Width</span><span id="val-jp-box-width" class="setting-val"></span></label>
+          <label class="setting-label"><span>Box Width (% of left pane)</span><span id="val-jp-box-width" class="setting-val"></span></label>
           <input type="range" id="disp-jp-box-width" min="60" max="100" step="1" class="range-slider">
         </div>
 
         <div class="setting-row">
-          <label class="setting-label"><span>Box Height (% of top half)</span><span id="val-jp-box-height" class="setting-val"></span></label>
-          <input type="range" id="disp-jp-box-height" min="35" max="100" step="1" class="range-slider">
+          <label class="setting-label"><span>Box Height (% of top area)</span><span id="val-jp-box-height" class="setting-val"></span></label>
+          <input type="range" id="disp-jp-box-height" min="40" max="100" step="1" class="range-slider">
         </div>
 
         <div class="setting-row">
@@ -598,7 +657,7 @@ rt {
         </div>
 
         <div class="setting-row">
-          <span class="setting-label mb-1"><span>Vertical Position (Bottom Half)</span></span>
+          <span class="setting-label mb-1"><span>Vertical Position (Bottom Strip)</span></span>
           <div class="seg-group" data-seg="enVAlign">
             <button type="button" class="seg-btn" data-val="flex-start">Top</button>
             <button type="button" class="seg-btn" data-val="center">Center</button>
@@ -607,18 +666,23 @@ rt {
         </div>
       </section>
 
-      <!-- Screen Split & Grading Buttons Section -->
+      <!-- Screen Split & Right Button Rail Section -->
       <section class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3.5">
-        <h3 class="text-sm font-bold text-gray-100 uppercase tracking-wide">Screen Split &amp; Buttons</h3>
+        <h3 class="text-sm font-bold text-gray-100 uppercase tracking-wide">Screen Split &amp; Right Buttons</h3>
 
         <div class="setting-row">
           <label class="setting-label"><span>Top / Bottom Split</span><span id="val-top-split" class="setting-val"></span></label>
-          <input type="range" id="disp-top-split" min="30" max="70" step="1" class="range-slider">
+          <input type="range" id="disp-top-split" min="55" max="88" step="1" class="range-slider">
+        </div>
+
+        <div class="setting-row">
+          <label class="setting-label"><span>Button Rail Width</span><span id="val-btn-rail-width" class="setting-val"></span></label>
+          <input type="range" id="disp-btn-rail-width" min="48" max="120" step="2" class="range-slider">
         </div>
 
         <div class="setting-row">
           <label class="setting-label"><span>Button Height (Padding)</span><span id="val-btn-pad-y" class="setting-val"></span></label>
-          <input type="range" id="disp-btn-pad-y" min="6" max="24" step="1" class="range-slider">
+          <input type="range" id="disp-btn-pad-y" min="6" max="28" step="1" class="range-slider">
         </div>
 
         <div class="setting-row">
@@ -628,17 +692,22 @@ rt {
 
         <div class="setting-row">
           <label class="setting-label"><span>Button Row Gap</span><span id="val-btn-row-gap" class="setting-val"></span></label>
-          <input type="range" id="disp-btn-row-gap" min="4" max="24" step="1" class="range-slider">
-        </div>
-
-        <div class="setting-row">
-          <label class="setting-label"><span>Button Center Gap</span><span id="val-btn-col-gap" class="setting-val"></span></label>
-          <input type="range" id="disp-btn-col-gap" min="8" max="50" step="1" class="range-slider">
+          <input type="range" id="disp-btn-row-gap" min="4" max="28" step="1" class="range-slider">
         </div>
 
         <div class="setting-row">
           <label class="setting-label"><span>Button Opacity</span><span id="val-btn-opacity" class="setting-val"></span></label>
           <input type="range" id="disp-btn-opacity" min="15" max="100" step="5" class="range-slider">
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label mb-1"><span>Button Rail Vertical Alignment</span></span>
+          <div class="seg-group" data-seg="btnRailVAlign">
+            <button type="button" class="seg-btn" data-val="flex-start">Top</button>
+            <button type="button" class="seg-btn" data-val="center">Center</button>
+            <button type="button" class="seg-btn" data-val="flex-end">Bottom</button>
+            <button type="button" class="seg-btn" data-val="stretch">Fill</button>
+          </div>
         </div>
       </section>
 
@@ -700,7 +769,7 @@ rt {
 </div>
 
 <script>
-const CURRENT_VERSION = 'v3.2';
+const CURRENT_VERSION = 'v3.3';
 if (localStorage.getItem('installed_version') !== CURRENT_VERSION) {
   localStorage.setItem('installed_version', CURRENT_VERSION);
   location.reload(true);
@@ -724,7 +793,7 @@ const LS_KEYS = {
   SENTENCES: 'cachedSentences',
   SRS_STATS: 'sentenceSrsStats',
   SETTINGS: 'flashcardSettings',
-  DISPLAY: 'sentenceDisplaySettings',
+  DISPLAY: 'sentenceDisplaySettingsV2',
   MIGRATION_V4: 'sentenceMigrationV4',
   MIGRATION_V5: 'sentenceMigrationV5',
   MIGRATION_V6: 'sentenceMigrationV6'
@@ -743,31 +812,32 @@ const DEFAULT_SETTINGS = {
 };
 
 const DEFAULT_DISPLAY = {
-  topSplit: 50,
-  jpFontSize: 22,
-  furiSize: 50,
+  topSplit: 78,
+  jpFontSize: 17,
+  furiSize: 45,
   furiganaMode: 'reveal',
-  jpLineHeight: 1.9,
-  jpLetterSpacing: 0.06,
-  jpBoxWidth: 94,
-  jpBoxHeight: 88,
-  jpBoxPadding: 14,
-  jpHAlign: 'center',
+  jpLineHeight: 1.35,
+  jpLetterSpacing: 0.12,
+  jpBoxWidth: 95,
+  jpBoxHeight: 97,
+  jpBoxPadding: 3,
+  jpHAlign: 'right',
   jpVAlign: 'center',
   jpTextAlign: 'start',
   jpShowBox: true,
-  enFontSize: 16,
-  enLineHeight: 1.5,
+  enFontSize: 14,
+  enLineHeight: 1.45,
   enMaxWidth: 94,
   enPadX: 12,
   enPadY: 8,
-  enTextAlign: 'center',
-  enVAlign: 'center',
-  btnPadY: 13,
+  enTextAlign: 'left',
+  enVAlign: 'flex-start',
+  btnRailWidth: 74,
+  btnPadY: 14,
   btnFontSize: 16,
   btnRowGap: 12,
-  btnColGap: 32,
-  btnOpacity: 50
+  btnOpacity: 60,
+  btnRailVAlign: 'center'
 };
 
 let settings = { ...DEFAULT_SETTINGS };
@@ -786,6 +856,7 @@ const dom = {
   japaneseSentence: document.getElementById('japanese-sentence'),
   englishTranslation: document.getElementById('english-translation'),
   showAnswerBtn: document.getElementById('show-answer-btn'),
+  cardControls: document.getElementById('card-controls'),
   gradingButtons: document.getElementById('grading-buttons'),
   tabBtnDeck: document.getElementById('tab-btn-deck'),
   tabBtnCards: document.getElementById('tab-btn-cards'),
@@ -833,6 +904,7 @@ const dom = {
   layoutPreviewShell: document.getElementById('layout-preview-shell'),
   previewJpBox: document.getElementById('preview-jp-box'),
   previewJpText: document.getElementById('preview-jp-text'),
+  previewRight: document.getElementById('preview-right'),
   togglePreviewBtn: document.getElementById('toggle-preview-btn'),
   resetDisplayBtn: document.getElementById('reset-display-btn'),
   dispJpFontSize: document.getElementById('disp-jp-font-size'),
@@ -849,10 +921,10 @@ const dom = {
   dispEnPadX: document.getElementById('disp-en-pad-x'),
   dispEnPadY: document.getElementById('disp-en-pad-y'),
   dispTopSplit: document.getElementById('disp-top-split'),
+  dispBtnRailWidth: document.getElementById('disp-btn-rail-width'),
   dispBtnPadY: document.getElementById('disp-btn-pad-y'),
   dispBtnFontSize: document.getElementById('disp-btn-font-size'),
   dispBtnRowGap: document.getElementById('disp-btn-row-gap'),
-  dispBtnColGap: document.getElementById('disp-btn-col-gap'),
   dispBtnOpacity: document.getElementById('disp-btn-opacity')
 };
 
@@ -898,7 +970,6 @@ function syncFuriganaVisibility() {
   } else if (mode === 'reveal' && !isAnswerRevealed) {
     dom.japaneseSentence.classList.add('furi-hidden');
   }
-
   dom.previewJpText.classList.toggle('furi-off', mode === 'off');
 }
 
@@ -951,11 +1022,16 @@ function applyDisplaySettings() {
   root.setProperty('--en-text-align', d.enTextAlign);
   root.setProperty('--en-valign', d.enVAlign);
 
+  root.setProperty('--btn-rail-width', `${d.btnRailWidth}px`);
   root.setProperty('--btn-pad-y', `${d.btnPadY}px`);
   root.setProperty('--btn-font-size', `${d.btnFontSize}px`);
   root.setProperty('--btn-row-gap', `${d.btnRowGap}px`);
-  root.setProperty('--btn-col-gap', `${d.btnColGap}vw`);
   root.setProperty('--btn-opacity', (d.btnOpacity / 100).toFixed(2));
+
+  const isStretch = d.btnRailVAlign === 'stretch';
+  root.setProperty('--btn-rail-valign', isStretch ? 'center' : d.btnRailVAlign);
+  dom.cardControls.classList.toggle('rail-stretch', isStretch);
+  dom.previewRight.classList.toggle('rail-stretch', isStretch);
 
   syncFuriganaVisibility();
 
@@ -983,10 +1059,10 @@ function populateDisplayUI() {
   dom.dispEnPadY.value = d.enPadY;
 
   dom.dispTopSplit.value = d.topSplit;
+  dom.dispBtnRailWidth.value = d.btnRailWidth;
   dom.dispBtnPadY.value = d.btnPadY;
   dom.dispBtnFontSize.value = d.btnFontSize;
   dom.dispBtnRowGap.value = d.btnRowGap;
-  dom.dispBtnColGap.value = d.btnColGap;
   dom.dispBtnOpacity.value = d.btnOpacity;
 
   document.getElementById('val-jp-font-size').textContent = `${d.jpFontSize}px`;
@@ -1004,10 +1080,10 @@ function populateDisplayUI() {
   document.getElementById('val-en-pad-y').textContent = `${d.enPadY}px`;
 
   document.getElementById('val-top-split').textContent = `${d.topSplit}% / ${100 - d.topSplit}%`;
+  document.getElementById('val-btn-rail-width').textContent = `${d.btnRailWidth}px`;
   document.getElementById('val-btn-pad-y').textContent = `${d.btnPadY}px`;
   document.getElementById('val-btn-font-size').textContent = `${d.btnFontSize}px`;
   document.getElementById('val-btn-row-gap').textContent = `${d.btnRowGap}px`;
-  document.getElementById('val-btn-col-gap').textContent = `${d.btnColGap}vw`;
   document.getElementById('val-btn-opacity').textContent = `${d.btnOpacity}%`;
 
   document.querySelectorAll('.seg-group').forEach(group => {
@@ -1048,10 +1124,10 @@ bindDisplaySlider(dom.dispEnMaxWidth, 'enMaxWidth', parseInt);
 bindDisplaySlider(dom.dispEnPadX, 'enPadX', parseInt);
 bindDisplaySlider(dom.dispEnPadY, 'enPadY', parseInt);
 bindDisplaySlider(dom.dispTopSplit, 'topSplit', parseInt);
+bindDisplaySlider(dom.dispBtnRailWidth, 'btnRailWidth', parseInt);
 bindDisplaySlider(dom.dispBtnPadY, 'btnPadY', parseInt);
 bindDisplaySlider(dom.dispBtnFontSize, 'btnFontSize', parseInt);
 bindDisplaySlider(dom.dispBtnRowGap, 'btnRowGap', parseInt);
-bindDisplaySlider(dom.dispBtnColGap, 'btnColGap', parseInt);
 bindDisplaySlider(dom.dispBtnOpacity, 'btnOpacity', parseInt);
 
 dom.dispJpShowBox.addEventListener('change', () => {
@@ -1073,7 +1149,7 @@ document.querySelectorAll('.seg-group').forEach(group => {
 });
 
 dom.togglePreviewBtn.addEventListener('click', () => {
-  const hidden = dom.layoutPreviewShell.classList.toggle('hidden');
+  const hidden = dom.layoutPreviewShell.classList.toggle('is-hidden');
   dom.togglePreviewBtn.textContent = hidden ? 'Show' : 'Hide';
 });
 
@@ -1558,7 +1634,7 @@ dom.importInput.addEventListener("change", e => {
 dom.clearCacheBtn.addEventListener("click", () => {
   showConfirmModal("Clear ALL save data? This cannot be undone.", () => {
     Object.values(LS_KEYS).forEach(key => localStorage.removeItem(key));
-    ['cachedVocabulary', 'cachedDescriptions', 'cachedVocabWords', 'cachedText', 'srsStats', 'chosenVoice'].forEach(k => localStorage.removeItem(k));
+    ['cachedVocabulary', 'cachedDescriptions', 'cachedVocabWords', 'cachedText', 'srsStats', 'chosenVoice', 'sentenceDisplaySettings'].forEach(k => localStorage.removeItem(k));
     location.reload();
   });
 });
