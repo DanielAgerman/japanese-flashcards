@@ -37,6 +37,7 @@
   --en-max-width: 94%;
   --en-pad-x: 12px;
   --en-pad-y: 8px;
+  --bd-font-size: 13px;
 
   --btn-rail-width: 74px;
   --btn-pad-y: 14px;
@@ -100,7 +101,7 @@ rt {
   display: none;
 }
 
-/* Main Upper Workspace: Left Sentence Box + Right Vertical Button Rail */
+/* Main Upper Workspace: Left Sentence/Breakdown Box + Right Vertical Button Rail */
 #upper-workspace {
   flex: var(--top-split) 1 0%;
   min-height: 0;
@@ -139,6 +140,9 @@ rt {
   -webkit-overflow-scrolling: touch;
   box-sizing: border-box;
 }
+#japanese-sentence-box.hidden {
+  display: none;
+}
 #japanese-sentence {
   writing-mode: vertical-rl;
   -webkit-writing-mode: vertical-rl;
@@ -153,6 +157,84 @@ rt {
   margin-right: var(--jp-margin-right);
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* Swappable Left-Pane Breakdown View */
+#breakdown-box {
+  width: var(--jp-box-width);
+  height: var(--jp-box-height);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.9rem;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  overflow: hidden;
+  box-sizing: border-box;
+  direction: ltr;
+  writing-mode: horizontal-tb;
+}
+#breakdown-box.hidden {
+  display: none;
+}
+#breakdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  margin-bottom: 0.45rem;
+}
+#breakdown-jp-ref {
+  font-size: calc(var(--bd-font-size) + 2px);
+  line-height: 1.9;
+  color: #f8fafc;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid #1e293b;
+  flex-shrink: 0;
+  word-break: break-word;
+}
+#breakdown-jp-ref rt {
+  font-size: 52%;
+  color: #94a3b8;
+}
+#breakdown-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: var(--bd-font-size);
+  line-height: 1.5;
+  color: #cbd5e1;
+  padding-right: 0.15rem;
+}
+.bd-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  word-break: break-word;
+}
+.bd-bullet {
+  color: #818cf8;
+  font-weight: 700;
+  flex-shrink: 0;
+  line-height: 1.5;
+}
+.bd-term {
+  color: #f8fafc;
+  font-weight: 600;
+  font-family: 'Noto Sans JP', 'Inter', sans-serif;
+}
+.bd-sep {
+  color: #64748b;
+  margin: 0 0.25rem;
+}
+.bd-note {
+  color: #cbd5e1;
 }
 
 /* Right Side Vertical Grading Rail (Best -> Worst) */
@@ -208,7 +290,7 @@ rt {
 .grade-5 { background-color: #21c7e0; color: #ffffff; }
 .grade-6 { background-color: #4aec69; color: #ffffff; }
 
-/* Bottom Strip: English Translation (LTR Top-Down) */
+/* Bottom Strip: English Translation (LTR Top-Down) + Breakdown Toggle */
 #bottom-section {
   flex: var(--bottom-split) 1 0%;
   min-height: 0;
@@ -220,6 +302,7 @@ rt {
   overflow: hidden;
   padding: var(--en-pad-y) 0 calc(var(--en-pad-y) + env(safe-area-inset-bottom));
   box-sizing: border-box;
+  gap: 0.35rem;
 }
 #english-translation {
   width: var(--en-max-width);
@@ -237,6 +320,25 @@ rt {
   direction: ltr;
   writing-mode: horizontal-tb;
   box-sizing: border-box;
+}
+#english-translation.has-breakdown {
+  cursor: pointer;
+}
+#toggle-breakdown-btn {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  background: #1e293b;
+  color: #a5b4fc;
+  border: 1px solid #334155;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+#toggle-breakdown-btn.active {
+  background: #312e81;
+  color: #e0e7ff;
+  border-color: #4f46e5;
 }
 
 #show-answer-btn {
@@ -430,7 +532,7 @@ rt {
   </nav>
 
   <div id="session-tools">
-    <span class="text-[10px] font-mono font-bold text-indigo-400 bg-indigo-950/80 border border-indigo-800/60 px-1.5 py-0.5 rounded flex-shrink-0">v3.3</span>
+    <span class="text-[10px] font-mono font-bold text-indigo-400 bg-indigo-950/80 border border-indigo-800/60 px-1.5 py-0.5 rounded flex-shrink-0">v3.4</span>
   </div>
 </div>
 
@@ -461,13 +563,23 @@ rt {
           <h4 id="current-score-display" class="font-semibold text-[11px] mt-1 text-gray-400 hidden"></h4>
         </div>
 
-        <!-- MAIN WORKSPACE: Left Vertical Sentence Box + Right Vertical Button Rail -->
+        <!-- MAIN WORKSPACE: Left Vertical Sentence / Breakdown Box + Right Vertical Button Rail -->
         <div id="upper-workspace">
-          <!-- LEFT: Vertical Right-to-Left Japanese Sentence -->
+          <!-- LEFT: Swappable Sentence Box / Breakdown Box -->
           <div id="main-sentence-area">
             <div id="japanese-sentence-box">
               <p id="japanese-sentence" class="font-jp font-medium"></p>
             </div>
+
+            <div id="breakdown-box" class="hidden">
+              <div id="breakdown-header">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Breakdown</span>
+                <button id="close-breakdown-btn" type="button" class="text-[11px] font-semibold text-gray-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2 py-0.5 rounded-md">← Vertical</button>
+              </div>
+              <div id="breakdown-jp-ref" class="font-jp"></div>
+              <div id="breakdown-content"></div>
+            </div>
+
             <button id="delete-card-btn" class="absolute top-1 left-1 btn-neutral text-white hidden">Delete</button>
           </div>
 
@@ -489,10 +601,11 @@ rt {
           </div>
         </div>
 
-        <!-- BOTTOM STRIP: Show Answer Button / English Translation -->
+        <!-- BOTTOM STRIP: Show Answer Button / English Translation + Breakdown Pill -->
         <div id="bottom-section">
           <button id="show-answer-btn" class="btn-neutral w-full max-w-xs py-3 rounded-xl font-bold text-base shadow-lg bg-indigo-600 hover:bg-indigo-500 text-white opacity-55 active:opacity-85 transition-opacity">Tap to Show Answer</button>
           <div id="english-translation" class="hidden"></div>
+          <button id="toggle-breakdown-btn" type="button" class="hidden">Breakdown ▸</button>
         </div>
 
       </div>
@@ -618,13 +731,18 @@ rt {
         </div>
       </section>
 
-      <!-- English Translation Section -->
+      <!-- English Translation & Breakdown Section -->
       <section class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3.5">
-        <h3 class="text-sm font-bold text-gray-100 uppercase tracking-wide">English Translation (Bottom)</h3>
+        <h3 class="text-sm font-bold text-gray-100 uppercase tracking-wide">English &amp; Breakdown</h3>
 
         <div class="setting-row">
-          <label class="setting-label"><span>Font Size</span><span id="val-en-font-size" class="setting-val"></span></label>
+          <label class="setting-label"><span>English Font Size</span><span id="val-en-font-size" class="setting-val"></span></label>
           <input type="range" id="disp-en-font-size" min="11" max="32" step="1" class="range-slider">
+        </div>
+
+        <div class="setting-row">
+          <label class="setting-label"><span>Breakdown Font Size</span><span id="val-bd-font-size" class="setting-val"></span></label>
+          <input type="range" id="disp-bd-font-size" min="11" max="24" step="1" class="range-slider">
         </div>
 
         <div class="setting-row">
@@ -740,10 +858,10 @@ rt {
         <button id="download-sentences-btn" class="btn-neutral">📤 Export Sentences</button>
       </div>
       <div class="text-xs text-gray-400 bg-slate-900 border border-slate-800 rounded-lg p-3 space-y-1.5">
-        <div class="font-semibold text-gray-300">Supported .txt formats &amp; Furigana:</div>
-        <div><span class="text-gray-300">Furigana syntax:</span> <code>漢字[かんじ]</code> (e.g. <code>畑[はたけ]の横[よこ]を散歩[さんぽ]</code>). Use <code>｜</code> for mixed boundaries (<code>｜一ヶ月[いっかげつ]</code>).</div>
-        <div><span class="text-gray-300">Blank-line blocks:</span> Japanese on line 1, English on line 2, blank line between cards.</div>
-        <div><span class="text-gray-300">Tab separated:</span> <code>日本語[にほんご]の文[ぶん]。[TAB]English translation</code></div>
+        <div class="font-semibold text-gray-300">Single-file .txt format:</div>
+        <div><span class="text-gray-300">Line 1:</span> Japanese with inline furigana <code>漢字[かんじ]</code> (use <code>｜</code> for mixed boundaries).</div>
+        <div><span class="text-gray-300">Line 2:</span> Natural English translation.</div>
+        <div><span class="text-gray-300">Lines 3+ (optional):</span> Breakdown notes (<code>・chunk — meaning</code>). Separate cards with a blank line.</div>
       </div>
       <div class="flex flex-wrap gap-2">
         <button id="export-progress-btn" class="btn-neutral">📤 Export Progress</button>
@@ -769,7 +887,7 @@ rt {
 </div>
 
 <script>
-const CURRENT_VERSION = 'v3.3';
+const CURRENT_VERSION = 'v3.4';
 if (localStorage.getItem('installed_version') !== CURRENT_VERSION) {
   localStorage.setItem('installed_version', CURRENT_VERSION);
   location.reload(true);
@@ -782,6 +900,7 @@ let sessionScores = new Map();
 let forcedPriorityKeys = new Set();
 let gradedThisSession = new Set();
 let isAnswerRevealed = false;
+let isBreakdownOpen = false;
 let lastGradedKey = null;
 let lastGradedScore = null;
 let lastScoreDelta = null;
@@ -826,6 +945,7 @@ const DEFAULT_DISPLAY = {
   jpTextAlign: 'start',
   jpShowBox: true,
   enFontSize: 14,
+  bdFontSize: 13,
   enLineHeight: 1.45,
   enMaxWidth: 94,
   enPadX: 12,
@@ -854,6 +974,11 @@ const dom = {
   activeCard: document.getElementById('active-card'),
   japaneseSentenceBox: document.getElementById('japanese-sentence-box'),
   japaneseSentence: document.getElementById('japanese-sentence'),
+  breakdownBox: document.getElementById('breakdown-box'),
+  breakdownJpRef: document.getElementById('breakdown-jp-ref'),
+  breakdownContent: document.getElementById('breakdown-content'),
+  closeBreakdownBtn: document.getElementById('close-breakdown-btn'),
+  toggleBreakdownBtn: document.getElementById('toggle-breakdown-btn'),
   englishTranslation: document.getElementById('english-translation'),
   showAnswerBtn: document.getElementById('show-answer-btn'),
   cardControls: document.getElementById('card-controls'),
@@ -916,6 +1041,7 @@ const dom = {
   dispJpBoxPadding: document.getElementById('disp-jp-box-padding'),
   dispJpShowBox: document.getElementById('disp-jp-show-box'),
   dispEnFontSize: document.getElementById('disp-en-font-size'),
+  dispBdFontSize: document.getElementById('disp-bd-font-size'),
   dispEnLineHeight: document.getElementById('disp-en-line-height'),
   dispEnMaxWidth: document.getElementById('disp-en-max-width'),
   dispEnPadX: document.getElementById('disp-en-pad-x'),
@@ -936,7 +1062,7 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-/* ---------- Furigana Utilities ---------- */
+/* ---------- Furigana & Breakdown Rendering ---------- */
 function stripFurigana(raw) {
   if (!raw) return '';
   return raw
@@ -962,6 +1088,19 @@ function renderRubyHtml(raw) {
   return result;
 }
 
+function renderBreakdownHtml(breakdownText) {
+  if (!breakdownText) return '';
+  const lines = breakdownText.split('\n').map(l => l.trim()).filter(Boolean);
+  return lines.map(line => {
+    const cleaned = line.replace(/^[・•\-*]\s*/, '');
+    const match = cleaned.match(/^(.+?)(?:\s*(?:—|–|：|:)\s*)(.+)$/);
+    if (match) {
+      return `<div class="bd-item"><span class="bd-bullet">•</span><div><span class="bd-term">${renderRubyHtml(match[1].trim())}</span><span class="bd-sep">—</span><span class="bd-note">${renderRubyHtml(match[2].trim())}</span></div></div>`;
+    }
+    return `<div class="bd-item"><span class="bd-bullet">•</span><div class="bd-note">${renderRubyHtml(cleaned)}</div></div>`;
+  }).join('');
+}
+
 function syncFuriganaVisibility() {
   const mode = displaySettings.furiganaMode;
   dom.japaneseSentence.classList.remove('furi-hidden', 'furi-off');
@@ -970,7 +1109,24 @@ function syncFuriganaVisibility() {
   } else if (mode === 'reveal' && !isAnswerRevealed) {
     dom.japaneseSentence.classList.add('furi-hidden');
   }
+  dom.breakdownJpRef.classList.toggle('furi-off', mode === 'off');
   dom.previewJpText.classList.toggle('furi-off', mode === 'off');
+}
+
+function setBreakdownView(open) {
+  if (!currentCard || !currentCard.breakdown) open = false;
+  isBreakdownOpen = open;
+  dom.japaneseSentenceBox.classList.toggle('hidden', open);
+  dom.breakdownBox.classList.toggle('hidden', !open);
+  dom.toggleBreakdownBtn.classList.toggle('active', open);
+  dom.toggleBreakdownBtn.textContent = open ? '◂ Back to Sentence' : 'Breakdown ▸';
+  if (open) {
+    dom.breakdownContent.scrollTop = 0;
+  } else {
+    requestAnimationFrame(() => {
+      dom.japaneseSentenceBox.scrollLeft = dom.japaneseSentenceBox.scrollWidth;
+    });
+  }
 }
 
 let confirmCallback = null;
@@ -1015,6 +1171,7 @@ function applyDisplaySettings() {
   }
 
   root.setProperty('--en-font-size', `${d.enFontSize}px`);
+  root.setProperty('--bd-font-size', `${d.bdFontSize}px`);
   root.setProperty('--en-line-height', d.enLineHeight);
   root.setProperty('--en-max-width', `${d.enMaxWidth}%`);
   root.setProperty('--en-pad-x', `${d.enPadX}px`);
@@ -1053,6 +1210,7 @@ function populateDisplayUI() {
   dom.dispJpShowBox.checked = d.jpShowBox;
 
   dom.dispEnFontSize.value = d.enFontSize;
+  dom.dispBdFontSize.value = d.bdFontSize;
   dom.dispEnLineHeight.value = d.enLineHeight;
   dom.dispEnMaxWidth.value = d.enMaxWidth;
   dom.dispEnPadX.value = d.enPadX;
@@ -1074,6 +1232,7 @@ function populateDisplayUI() {
   document.getElementById('val-jp-box-padding').textContent = `${d.jpBoxPadding}px`;
 
   document.getElementById('val-en-font-size').textContent = `${d.enFontSize}px`;
+  document.getElementById('val-bd-font-size').textContent = `${d.bdFontSize}px`;
   document.getElementById('val-en-line-height').textContent = Number(d.enLineHeight).toFixed(2);
   document.getElementById('val-en-max-width').textContent = `${d.enMaxWidth}%`;
   document.getElementById('val-en-pad-x').textContent = `${d.enPadX}px`;
@@ -1119,6 +1278,7 @@ bindDisplaySlider(dom.dispJpBoxWidth, 'jpBoxWidth', parseInt);
 bindDisplaySlider(dom.dispJpBoxHeight, 'jpBoxHeight', parseInt);
 bindDisplaySlider(dom.dispJpBoxPadding, 'jpBoxPadding', parseInt);
 bindDisplaySlider(dom.dispEnFontSize, 'enFontSize', parseInt);
+bindDisplaySlider(dom.dispBdFontSize, 'bdFontSize', parseInt);
 bindDisplaySlider(dom.dispEnLineHeight, 'enLineHeight', parseFloat);
 bindDisplaySlider(dom.dispEnMaxWidth, 'enMaxWidth', parseInt);
 bindDisplaySlider(dom.dispEnPadX, 'enPadX', parseInt);
@@ -1190,17 +1350,22 @@ function updateGradingButtonLabels() {
   }
 }
 
-/* ---------- Single-File Sentence + Translation Parser ---------- */
-function normalizeEntry(rawSentence, translation) {
+/* ---------- Single-File Sentence + Translation + Breakdown Parser ---------- */
+function normalizeEntry(rawSentence, translation, breakdown = '') {
   const cleanedRaw = (rawSentence || '').trim();
   const key = stripFurigana(cleanedRaw);
-  return { key, rawSentence: cleanedRaw, translation: (translation || '').trim() };
+  return {
+    key,
+    rawSentence: cleanedRaw,
+    translation: (translation || '').trim(),
+    breakdown: (breakdown || '').trim()
+  };
 }
 
 function deduplicateSentences(entries) {
   const seen = new Map();
   for (const item of entries) {
-    const entry = normalizeEntry(item.rawSentence ?? item.sentence, item.translation);
+    const entry = normalizeEntry(item.rawSentence ?? item.sentence, item.translation, item.breakdown);
     if (!entry.key) continue;
     if (!seen.has(entry.key)) {
       seen.set(entry.key, entry);
@@ -1212,6 +1377,9 @@ function deduplicateSentences(entries) {
       if (entry.translation && !existing.translation) {
         existing.translation = entry.translation;
       }
+      if (entry.breakdown && !existing.breakdown) {
+        existing.breakdown = entry.breakdown;
+      }
     }
   }
   return Array.from(seen.values());
@@ -1221,50 +1389,60 @@ function parseSentencesFile(text) {
   const normalized = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim();
   if (!normalized) return [];
 
-  // 1. Brace block format: Sentence-\n{\nTranslation\n}
+  // 1. Brace block format: Sentence-\n{\nTranslation\nBreakdown...\n}
   const braceRegex = /(.+?)-\s*\{([\s\S]*?)\}/g;
   const braceEntries = [];
   let match;
   while ((match = braceRegex.exec(normalized)) !== null) {
     const rawSentence = match[1].trim();
-    const translation = match[2].trim();
-    if (rawSentence) braceEntries.push({ rawSentence, translation });
+    const innerLines = match[2].trim().split('\n').map(l => l.trim()).filter(Boolean);
+    if (rawSentence) {
+      braceEntries.push({
+        rawSentence,
+        translation: innerLines[0] || '',
+        breakdown: innerLines.slice(1).join('\n')
+      });
+    }
   }
   if (braceEntries.length > 0) return deduplicateSentences(braceEntries);
 
   const nonEmptyLines = normalized.split('\n').map(l => l.trim()).filter(Boolean);
 
-  // 2. Tab-separated lines: Japanese sentence\tEnglish translation
+  // 2. Tab-separated lines: Japanese\tEnglish(\tBreakdown)
   if (nonEmptyLines.some(l => l.includes('\t'))) {
     const entries = nonEmptyLines.map(line => {
-      const idx = line.indexOf('\t');
-      if (idx === -1) return { rawSentence: line, translation: '' };
+      const parts = line.split('\t');
       return {
-        rawSentence: line.slice(0, idx).trim(),
-        translation: line.slice(idx + 1).trim().replace(/\\n/g, '\n')
+        rawSentence: (parts[0] || '').trim(),
+        translation: (parts[1] || '').trim().replace(/\\n/g, '\n'),
+        breakdown: parts.slice(2).join('\n').trim().replace(/\\n/g, '\n')
       };
     }).filter(e => e.rawSentence);
     return deduplicateSentences(entries);
   }
 
-  // 3. Blank-line-separated blocks: Line 1 = Japanese sentence, remaining lines = Translation/notes
+  // 3. Blank-line-separated blocks: Line 1 = JP, Line 2 = EN, Lines 3+ = Breakdown
   if (/\n\s*\n/.test(normalized)) {
     const blocks = normalized.split(/\n\s*\n+/).map(b => b.trim()).filter(Boolean);
     const entries = blocks.map(block => {
       const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
-      return { rawSentence: lines[0] || '', translation: lines.slice(1).join('\n') };
+      return {
+        rawSentence: lines[0] || '',
+        translation: lines[1] || '',
+        breakdown: lines.slice(2).join('\n')
+      };
     }).filter(e => e.rawSentence);
     return deduplicateSentences(entries);
   }
 
-  // 4. Pipe-separated lines: Japanese sentence | English translation
+  // 4. Pipe-separated lines: Japanese | English (| Breakdown)
   if (nonEmptyLines.some(l => l.includes(' | '))) {
     const entries = nonEmptyLines.map(line => {
-      const idx = line.indexOf(' | ');
-      if (idx === -1) return { rawSentence: line, translation: '' };
+      const parts = line.split(' | ');
       return {
-        rawSentence: line.slice(0, idx).trim(),
-        translation: line.slice(idx + 3).trim().replace(/\\n/g, '\n')
+        rawSentence: (parts[0] || '').trim(),
+        translation: (parts[1] || '').trim().replace(/\\n/g, '\n'),
+        breakdown: parts.slice(2).join('\n').trim().replace(/\\n/g, '\n')
       };
     }).filter(e => e.rawSentence);
     return deduplicateSentences(entries);
@@ -1273,7 +1451,7 @@ function parseSentencesFile(text) {
   // 5. Fallback alternating lines (odd = Japanese, even = English)
   const entries = [];
   for (let i = 0; i < nonEmptyLines.length; i += 2) {
-    entries.push({ rawSentence: nonEmptyLines[i], translation: nonEmptyLines[i + 1] || '' });
+    entries.push({ rawSentence: nonEmptyLines[i], translation: nonEmptyLines[i + 1] || '', breakdown: '' });
   }
   return deduplicateSentences(entries);
 }
@@ -1366,6 +1544,7 @@ function toggleTranslationEdit(isEditing) {
   dom.englishTranslation.contentEditable = isEditing ? 'true' : 'false';
   dom.japaneseSentence.contentEditable = isEditing ? 'true' : 'false';
   if (isEditing && currentCard) {
+    setBreakdownView(false);
     dom.japaneseSentence.textContent = currentCard.rawSentence;
     dom.editTranslationBtn.classList.add('hidden'); dom.saveTranslationBtn.classList.remove('hidden');
     dom.deleteCardBtn.classList.remove('hidden'); dom.englishTranslation.focus();
@@ -1381,9 +1560,16 @@ function toggleTranslationEdit(isEditing) {
 
 function displayCardFront() {
   isAnswerRevealed = false;
+  isBreakdownOpen = false;
   dom.japaneseSentence.innerHTML = renderRubyHtml(currentCard.rawSentence);
+  dom.japaneseSentenceBox.classList.remove("hidden");
+  dom.breakdownBox.classList.add("hidden");
   syncFuriganaVisibility();
   dom.englishTranslation.classList.add("hidden");
+  dom.englishTranslation.classList.remove("has-breakdown");
+  dom.toggleBreakdownBtn.classList.add("hidden");
+  dom.toggleBreakdownBtn.classList.remove("active");
+  dom.toggleBreakdownBtn.textContent = 'Breakdown ▸';
   dom.showAnswerBtn.classList.remove("hidden");
   dom.gradingButtons.classList.remove("hidden");
   dom.editControls.classList.add("hidden");
@@ -1407,6 +1593,18 @@ function displayCardBack() {
   dom.englishTranslation.textContent = currentCard.translation || '';
   dom.englishTranslation.classList.remove("hidden");
   dom.englishTranslation.scrollTop = 0;
+
+  if (currentCard.breakdown) {
+    dom.breakdownJpRef.innerHTML = renderRubyHtml(currentCard.rawSentence);
+    dom.breakdownContent.innerHTML = renderBreakdownHtml(currentCard.breakdown);
+    dom.englishTranslation.classList.add("has-breakdown");
+    dom.toggleBreakdownBtn.classList.remove("hidden");
+    dom.toggleBreakdownBtn.classList.remove("active");
+    dom.toggleBreakdownBtn.textContent = 'Breakdown ▸';
+  } else {
+    dom.englishTranslation.classList.remove("has-breakdown");
+    dom.toggleBreakdownBtn.classList.add("hidden");
+  }
 
   dom.gradingButtons.classList.remove("hidden");
   dom.editControls.classList.add("hidden");
@@ -1565,7 +1763,7 @@ function playHand() {
 function endHand() {
   dom.activeCard.classList.add("hidden"); dom.sessionCompleteMessage.classList.remove("hidden");
   dom.playBtn.classList.remove("hidden"); dom.playBtn.innerText = "Play";
-  currentHand = []; sessionScores.clear(); gradedThisSession.clear(); currentCard = null; isAnswerRevealed = false;
+  currentHand = []; sessionScores.clear(); gradedThisSession.clear(); currentCard = null; isAnswerRevealed = false; isBreakdownOpen = false;
 }
 
 function removeCard(key) {
@@ -1584,7 +1782,12 @@ function removeCard(key) {
 
 function downloadSentences() {
   const fileContent = sentences
-    .map(s => `${s.rawSentence}\n${(s.translation || '').replace(/\n{2,}/g, '\n').trim()}`)
+    .map(s => {
+      const parts = [s.rawSentence, (s.translation || '').replace(/\n+/g, ' ').trim()];
+      const bd = (s.breakdown || '').replace(/\n{2,}/g, '\n').trim();
+      if (bd) parts.push(bd);
+      return parts.join('\n');
+    })
     .join('\n\n') + '\n';
   const b = new Blob([fileContent], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
@@ -1678,6 +1881,25 @@ dom.deleteCardBtn.addEventListener('click', () => {
   if (currentCard) showConfirmModal(`Delete "${currentCard.key}" permanently?`, () => removeCard(currentCard.key));
 });
 
+// Breakdown Swap Listeners
+dom.toggleBreakdownBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (isAnswerRevealed && currentCard && currentCard.breakdown) {
+    setBreakdownView(!isBreakdownOpen);
+  }
+});
+dom.closeBreakdownBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setBreakdownView(false);
+});
+dom.englishTranslation.addEventListener('click', (e) => {
+  if (dom.englishTranslation.contentEditable === 'true') return;
+  if (isAnswerRevealed && currentCard && currentCard.breakdown) {
+    e.stopPropagation();
+    setBreakdownView(!isBreakdownOpen);
+  }
+});
+
 // Play and Grading Listeners
 dom.cardTouchZone.addEventListener('click', (e) => {
   if (e.target.closest('button') || e.target.closest('[contenteditable="true"]')) return;
@@ -1703,6 +1925,11 @@ document.addEventListener("keydown", e => {
     } else if (dom.tabBtnDeck.classList.contains('active') && !dom.playBtn.disabled) {
       playHand();
     }
+  }
+  if (e.key.toLowerCase() === 'b' && !dom.activeCard.classList.contains('hidden') && isAnswerRevealed && currentCard?.breakdown) {
+    e.preventDefault();
+    setBreakdownView(!isBreakdownOpen);
+    return;
   }
   if (e.key === ';' && !dom.activeCard.classList.contains('hidden') && currentCard) {
     e.preventDefault();
@@ -1830,7 +2057,9 @@ function switchTab(active) {
 
 dom.tabBtnDeck.addEventListener('click', () => {
   switchTab('deck');
-  requestAnimationFrame(() => { dom.japaneseSentenceBox.scrollLeft = dom.japaneseSentenceBox.scrollWidth; });
+  if (!isBreakdownOpen) {
+    requestAnimationFrame(() => { dom.japaneseSentenceBox.scrollLeft = dom.japaneseSentenceBox.scrollWidth; });
+  }
 });
 dom.tabBtnCards.addEventListener('click', () => { switchTab('cards'); initCardsTab(); });
 dom.tabBtnUnseen.addEventListener('click', () => { switchTab('unseen'); initUnseenTab(); });

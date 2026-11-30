@@ -1,167 +1,339 @@
 おととい、畑[はたけ]の横[よこ]を散歩[さんぽ]していると、賑[にぎ]やかな声[こえ]が聞[き]こえてきた。
 The day before yesterday, while taking a walk beside the field, I heard lively voices.
+・おととい — the day before yesterday
+・畑の横を散歩していると — while walking beside the field (を = path walked along; ～ていると = while doing X, something happened)
+・賑やかな声 — lively / bustling voices (な-adjective)
+・聞こえてきた — came to my ears / became audible (聞こえる + てくる = sound reaching you)
 
 丘[おか]にある古[ふる]い木[き]の下[した]でかがみこむと、枝[えだ]からぶら下[さ]がっている鳥[とり]の巣[す]を見[み]つけた。
 When I crouched down under the old tree on the hill, I found a bird's nest hanging from a branch.
+・丘にある古い木の下で — under the old tree on the hill (で = location of action)
+・かがみこむと — when I crouched down (かがむ "bend" + 込む "deeply"; と = upon doing X, discovered Y)
+・枝からぶら下がっている — hanging / dangling from a branch (ている = state)
+・鳥の巣を見つけた — found a bird's nest
 
 あっちの湖[みずうみ]にアヒルがいたので、石[いし]を投[な]げるような悪戯[いたずら]はやめるよう注意[ちゅうい]した。
 There were ducks at the lake over there, so I warned them to stop playing pranks like throwing stones.
+・あっちの湖にアヒルがいたので — because there were ducks at the lake over there (ので = reason)
+・石を投げるような悪戯 — pranks like throwing stones (ような = such as)
+・やめるよう注意した — warned [them] to stop (辞書形 + よう(に) + 注意する = warn someone to do X)
 
 ちょうどいいタイミングで雨[あめ]がやみ、空[そら]に綺麗[きれい]な虹[にじ]がかかった。
 The rain stopped at just the right time, and a beautiful rainbow appeared in the sky.
+・ちょうどいいタイミングで — at just the right timing
+・雨がやみ — the rain stopped, and... (stem of 止む links two clauses)
+・空に綺麗な虹がかかった — a beautiful rainbow arched across the sky (虹がかかる = set phrase for a rainbow appearing)
 
 市外[しがい]の牧場[ぼくじょう]へ引[ひ]っ越[こ]すことになり、新[あたら]しい家[いえ]を建[た]てる準備[じゅんび]を始[はじ]めた。
 We decided to move to a ranch outside the city and began preparing to build a new house.
+・市外の牧場へ — to a ranch outside the city
+・引っ越すことになり — it was decided that we'd move (ことになる = end up / be decided)
+・新しい家を建てる準備を始めた — started preparing to build a new house
 
 道[みち]に迷[まよ]っていた親切[しんせつ]な少女[しょうじょ]に、駅[えき]までの案内[あんない]をしてあげた。
 I showed the kind girl who was lost the way to the station.
+・道に迷っていた — who was lost (道に迷う = lose one's way)
+・親切な少女に — to the kind girl (に = recipient)
+・駅までの案内 — guidance all the way to the station (まで = up to / as far as)
+・してあげた — did [it] for her (てあげる = doing a favor for someone)
 
 彼[かれ]は図書室[としょしつ]で一冊[いっさつ]の本[ほん]を手[て]に取[と]り、色[いろ]あせた表紙[ひょうし]と書名[しょめい]をじっと見[み]つめた。
 He picked up a book in the library and stared at the faded cover and title.
+・図書室で一冊の本を手に取り — picked up one book in the library (冊 = counter for books; 手に取る = take in hand)
+・色あせた表紙と書名 — faded cover and book title (色あせる = fade)
+・じっと見つめた — stared intently at (じっと = steadily / without moving)
 
 くる日[ひ]もくる日[ひ]もけんめいに調[しら]べ続[つづ]けたが、探[さが]していた答[こた]えは見[み]つからなかった。
 Day after day, I searched desperately, but I couldn't find the answer I was looking for.
+・くる日もくる日も — day after day (idiom: every coming day)
+・けんめいに調べ続けたが — kept searching desperately, but... (懸命に = desperately; ～続ける = keep doing)
+・探していた答えは見つからなかった — the answer I'd been looking for wasn't found (見つかる = intransitive "be found")
 
 彼女[かのじょ]と一晩中[ひとばんじゅう]お喋[しゃべ]りをした頃[ころ]が、今[いま]では懐[なつ]かしく思[おも]える。
 I now look back fondly on the time when I chatted with her all night long.
+・一晩中お喋りをした頃 — the time when we chatted all night long (～中 = all through; 頃 = around that period)
+・今では — now / by now (は contrasts with the past)
+・懐かしく思える — feels nostalgic (思える = spontaneous "comes to feel")
 
 会話[かいわ]が全[まった]く噛[か]み合[あ]わないので、彼[かれ]はわざと話[はなし]を逸[そ]らすことにした。
 Since the conversation wasn't clicking at all, he decided to deliberately change the subject.
+・全く噛み合わないので — since it wasn't clicking/meshing at all (噛み合う = interlock like gears)
+・わざと — deliberately / on purpose
+・話を逸らすことにした — decided to steer the talk away (話を逸らす = change the subject; ことにする = decide to)
 
 約束[やくそく]の時間[じかん]になっても彼[かれ]はこなかったが、私[わたし]は落[お]ち着[つ]かない気持[きも]ちを抑[おさ]えるように深呼吸[しんこきゅう]した。
 He didn't show up even at the appointed time, so I took a deep breath to suppress my restless feelings.
+・約束の時間になっても — even when the appointed time arrived (ても = even when)
+・落ち着かない気持ち — restless / unsettled feelings
+・抑えるように深呼吸した — took a deep breath as if to hold [them] down (ように = in order to / as if to)
 
 高[たか]い塀[へい]を超[こ]えた先[さき]には、薄暗[うすぐら]い森[もり]と小[ちい]さな神殿[しんでん]が広[ひろ]がっていた。
 Beyond the tall wall stretched a dimly lit forest and a small temple.
+・高い塀を超えた先には — beyond/past the tall wall (超える = go past; 先に = ahead/beyond)
+・薄暗い森と小さな神殿 — a dimly lit forest and a small temple
+・広がっていた — stretched out / spread out (ている = landscape state)
 
 暗[くら]いトンネルをくぐってようやく辿[たど]りつくと、遠[とお]くに小[ちい]さな明[あ]かりが灯[とも]るのが見[み]えた。
 Passing through the dark tunnel and finally arriving, I saw a small light glowing in the distance.
+・暗いトンネルをくぐって — passing through the dark tunnel (くぐる = pass under/through)
+・ようやく辿りつくと — when I finally arrived (ようやく = at last; 辿り着く = reach after effort)
+・遠くに小さな明かりが灯るのが見えた — saw a small light glowing in the distance (のが見える = see [something] happening)
 
 焚[た]き火[び]が激[はげ]しく燃[も]えると、白[しろ]い煙[けむり]が夜空[よぞら]へと立[た]ち上[のぼ]った。
 As the bonfire burned fiercely, white smoke rose into the night sky.
+・焚き火が激しく燃えると — as/when the bonfire burned fiercely
+・白い煙が夜空へと — white smoke toward the night sky (へと = literary "into / toward")
+・立ち上った — rose up / billowed upward (used for smoke, steam, flames)
 
 泥[どろ]まみれになった服[ふく]の埃[ほこり]を払[はら]って、彼[かれ]は再[ふたた]び歩[ある]き出[だ]した。
 Brushing the dust off his mud-covered clothes, he started walking again.
+・泥まみれになった服 — clothes covered in mud (～まみれ = smeared/covered in something messy)
+・埃を払って — brushing off the dust (払う = brush/shake off)
+・再び歩き出した — started walking again (再び = once more; ～出す = begin to)
 
 不意[ふい]に茂[しげ]みから獣[けもの]が飛[と]びかかる気配[けはい]がして、私[わたし]はとびすさるように身[み]を引[ひ]いた。
 Suddenly sensing a beast pouncing from the bushes, I jumped back to pull away.
+・不意に茂みから — suddenly from the bushes
+・獣が飛びかかる気配がして — sensing the sign of a beast pouncing (気配がする = sense a presence/sign)
+・とびすさるように — as if leaping backward (飛び退る = jump back in alarm)
+・身を引いた — pulled myself back / recoiled
 
 ぼんやりしていたが、鋭[するど]い視線[しせん]を感[かん]じて我[われ]に返[かえ]った。
 I was spacing out, but feeling a sharp gaze, I came to my senses.
+・ぼんやりしていたが — I was spacing out / zoning out, but...
+・鋭い視線を感じて — feeling a sharp gaze
+・我に返った — came back to my senses (idiom: return to oneself)
 
 広場[ひろば]にたむろしている若者[わかもの]たちは、やけに派手[はで]な服[ふく]を着[き]て注目[ちゅうもく]を集[あつ]めている。
 The youths hanging out in the square are wearing unusually flashy clothes and attracting attention.
+・広場にたむろしている若者たち — youths hanging out / loitering in the square
+・やけに派手な服を着て — wearing unusually flashy clothes (やけに = strangely/excessively)
+・注目を集めている — attracting / gathering attention (set phrase)
 
 一見[いっけん]すると大人[おとな]しいように見[み]えるが、彼[かれ]の実力[じつりょく]は侮[あなど]れない。
 At first glance he looks quiet, but his true ability cannot be underestimated.
+・一見すると — at first glance / on the surface
+・大人しいように見えるが — looks quiet/docile, but... (ように見える = appears to be)
+・実力は侮れない — his real ability cannot be underestimated (侮る potential negative)
 
 いかにも自信[じしん]ありげな態度[たいど]は、周囲[しゅうい]に強[つよ]い印象[いんしょう]を与[あた]える。
 His unmistakably confident attitude makes a strong impression on those around him.
+・いかにも — unmistakably / truly / every bit like
+・自信ありげな態度 — confident-looking attitude (～げ = seeming/looking like)
+・周囲に強い印象を与える — makes a strong impression on those around
 
 私[わたし]が投[な]げ槍[やり]な返事[へんじ]をすると、彼女[かのじょ]は不思議[ふしぎ]そうに首[くび]を傾[かし]げた。
 When I gave a careless reply, she tilted her head in wonder.
+・投げ槍な返事をすると — when I gave a careless/half-hearted reply (投げやり = slipshod, dismissive)
+・不思議そうに — looking puzzled / curiously (～そうに = looking as if)
+・首を傾げた — tilted her head (idiom for puzzlement)
 
 「そんな身[み]も蓋[ふた]もない言[い]い方[かた]をしなくてもいいだろう」と彼[かれ]は慌[あわ]てて言[い]った。
 "You don't have to put it so bluntly," he said in a fluster.
+・身も蓋もない — overly blunt / tactless (lit. "neither bowl nor lid," stripping away all charm)
+・言い方をしなくてもいいだろう — you don't have to phrase it that way, right? (なくてもいい = don't have to)
+・慌てて言った — said in a fluster / hurriedly
 
 仮[かり]にこの計画[けいかく]が失敗[しっぱい]しても、その他[た]諸々[もろもろ]の問題[もんだい]は後[あと]で考[かんが]えればいい。
 Even supposing this plan fails, we can think about all the other various problems later.
+・仮に〜失敗しても — even supposing [this plan] fails (仮に...ても = hypothetically even if)
+・その他諸々の問題 — all the other various problems
+・後で考えればいい — we can just think about it later (～ばいい = it's fine to just...)
 
 「ぜひお任[まか]せください、喜[よろこ]んで承[うけたまわ]る所存[しょぞん]です」と執事[しつじ]は丁寧[ていねい]に頭[あたま]を下[さ]げた。
 "Please leave it to me; I will gladly accept," the butler said, bowing politely.
+・ぜひお任せください — please by all means leave it to me (polite お〜ください)
+・喜んで承る所存です — I intend to gladly accept (承る = humble "accept"; 所存 = formal "intention")
+・執事は丁寧に頭を下げた — the butler politely bowed his head
 
 「あなたの仰[おっしゃ]る通[とお]りです」と、部下[ぶか]は少[すこ]し青[あお]ざめて答[こた]えた。
 "It is just as you say," the subordinate replied, turning slightly pale.
+・仰る通りです — it is just as you say (仰る = honorific "say"; 通り = just as)
+・部下は少し青ざめて答えた — the subordinate replied, turning slightly pale (青ざめる = lose color from shock/fear)
 
 彼[かれ]は勇敢[ゆうかん]な騎士[きし]として知[し]られ、多[おお]くの子[こ]どもたちの憧[あこが]れの的[まと]だった。
 He was known as a brave knight and was an object of admiration for many children.
+・勇敢な騎士として知られ — known as a brave knight (として = as; 知られ = passive stem linking clause)
+・憧れの的 — object of admiration (lit. "target of yearning")
 
 即戦力[そくせんりょく]になる神器級[じんぎきゅう]の武器[ぶき]を求[もと]めて、私[わたし]たちは有名[ゆうめい]な鍛冶屋[かじや]を訪[たず]ねた。
 Seeking a divine-tier weapon that could be used immediately in battle, we visited a famous blacksmith.
+・即戦力になる — immediately usable in battle / instant asset
+・神器級の武器を求めて — seeking a divine-artifact-tier weapon (～級 = tier/class; ～を求めて = in search of)
+・有名な鍛冶屋を訪ねた — visited a famous blacksmith
 
 優[すぐ]れた鍛冶[かじ]の技術[ぎじゅつ]を駆使[くし]し、鋼[はがね]のように硬[かた]い剣[けん]が作[つく]り上[あ]げられた。
 Making full use of superior blacksmithing techniques, a sword as hard as steel was forged.
+・優れた鍛冶の技術を駆使し — making full use of superior smithing skills (駆使する = utilize to the fullest)
+・鋼のように硬い剣 — a sword as hard as steel
+・作り上げられた — was forged / completed (作り上げる passive = finished crafting)
 
 体[からだ]に大[おお]きな負荷[ふか]を掛[か]けて特訓[とっくん]を続[つづ]けた暁[あかつき]には、必[かなら]ず強[つよ]くなれるはずだ。
 Once I finish this special training that puts a heavy load on my body, I'm sure I'll become stronger.
+・体に大きな負荷を掛けて — putting a heavy load/strain on the body
+・特訓を続けた暁には — once I've kept up this special training (～た暁には = once a long effort pays off)
+・必ず強くなれるはずだ — I'm bound to be able to get stronger (なれる = potential; はずだ = surely)
 
 普通[ふつう]の人[ひと]にとっては、ただの石[いし]でも、魔法使[まほうつか]いにとっては貴重[きちょう]な資源[しげん]になる。
 For ordinary people it's just a stone, but for a mage it becomes a precious resource.
+・〜にとっては — for / from the perspective of (repeated to contrast ordinary people vs. mages)
+・ただの石でも — even if it's just a plain stone
+・貴重な資源になる — becomes a precious resource
 
 市民[しみん]が守[まも]らねばならない厳[きび]しいおきてを、誰[だれ]かが破[やぶ]ろうとしている。
 Someone is trying to break the strict law that citizens must obey.
+・市民が守らねばならない — that citizens must obey (ねばならない = formal/literary "must")
+・厳しいおきて — strict law / code / decree (掟)
+・誰かが破ろうとしている — someone is trying to break [it] (volitional + としている = attempting to)
 
 おきてやぶりの罪[つみ]を犯[おか]せば、村[むら]から追放[ついほう]されるか、家族[かぞく]と引[ひ]き離[はな]されることになる。
 If you commit the crime of breaking the law, you will be banished from the village or separated from your family.
+・おきてやぶりの罪を犯せば — if you commit the crime of law-breaking (罪を犯す = commit a crime; ～ば = if)
+・追放されるか、引き離される — be banished OR be separated (passive forms; か = or)
+・ことになる — will end up [happening as a rule/consequence]
 
 彼女[かのじょ]は必死[ひっし]に無実[むじつ]を訴[うった]えるが、誰[だれ]も耳[みみ]を貸[か]そうとしなかった。
 She desperately pleaded her innocence, but no one would listen.
+・必死に無実を訴えるが — desperately pleads her innocence, but... (訴える = appeal/plead)
+・誰も耳を貸そうとしなかった — no one would lend an ear (耳を貸す = listen; ～ようとしない = make no attempt to)
 
 好奇心[こうきしん]を押[お]さえつけてずっと我慢[がまん]してきたが、いまだにあの秘密[ひみつ]が気[き]になっている。
 I've held back my curiosity and endured it all this time, yet I'm still curious about that secret.
+・好奇心を押さえつけて — holding down / suppressing my curiosity
+・ずっと我慢してきたが — have endured all along, but... (てくる = continuing up to now)
+・いまだにあの秘密が気になっている — even now I'm still curious about that secret (いまだに = still; 気になる = be on one's mind)
 
 汚染[おせん]された川[かわ]を渡[わた]りたかったが、危険[きけん]なので案内人[あんないにん]の言[い]った通[とお]りにすることにした。
 I wanted to cross the polluted river, but since it was dangerous, I decided to do as the guide said.
+・汚染された川を渡りたかったが — wanted to cross the polluted river, but...
+・案内人の言った通りにする — do just as the guide said (～通りにする = act according to)
+・ことにした — decided to
 
 千人[せんにん]ずつの兵士[へいし]が制服[せいふく]の襟[えり]を正[ただ]し、に列[れつ]になって一斉[いっせい]に行進[こうしん]を始[はじ]めた。
 Soldiers in groups of a thousand straightened the collars of their uniforms, formed two rows, and began marching all at once.
+・千人ずつの兵士 — soldiers in groups of a thousand each (ずつ = each / at a time)
+・制服の襟を正し — straightened their uniform collars (襟を正す = straighten collar / compose oneself)
+・に列になって — forming two rows (二列)
+・一斉に行進を始めた — began marching all at once / in unison
 
 可哀想[かわいそう]なことに、そのワシは翼[つばさ]を傷[きず]つけて沈[しず]んでいるように見[み]えた。
 Pitifully, the eagle had injured its wing and looked downcast.
+・可哀想なことに — pitifully / sadly (～なことに = adverbial "sadly/unfortunately")
+・ワシは翼を傷つけて — the eagle, having injured its wing
+・沈んでいるように見えた — looked downcast / dejected (沈む = sink, metaphorically "in low spirits")
 
 紫[むらさき]の布[ぬの]でおおわれた箱[はこ]の留[と]め金[がね]を外[はず]すと、中[なか]から強[つよ]い光[ひかり]があふれ出[で]た。
 When I unfastened the clasp of the box covered in purple cloth, a strong light overflowed from inside.
+・紫の布でおおわれた箱 — a box covered with purple cloth (覆われる = passive "be covered")
+・留め金を外すと — when I unfastened the clasp/latch (外す = unfasten/remove)
+・中から強い光があふれ出た — strong light overflowed/poured out from inside
 
 目[め]のくらむような光[ひかり]の放出[ほうしゅつ]が、暗[くら]い部屋[へや]の隅々[すみずみ]まで照[て]らしだした。
 A blinding emission of light illuminated every corner of the dark room.
+・目のくらむような — blinding / dazzling (目がくらむ = be blinded/dazzled)
+・光の放出 — emission / release of light
+・暗い部屋の隅々まで照らしだした — illuminated every corner of the dark room (隅々 = every nook; 照らし出す = light up clearly)
 
 その神々[こうごう]しい輝[かがや]きを放[はな]つ宝石[ほうせき]こそ、伝説[でんせつ]の秘宝[ひほう]だと誰[だれ]もが認[みと]めたのだ。
 Everyone recognized that the jewel emitting that divine radiance was indeed the legendary secret treasure.
+・神々しい輝きを放つ宝石こそ — that very jewel emitting divine radiance (放つ = emit; こそ = strong emphasis "this very one")
+・伝説の秘宝だと — that it is the legendary secret treasure (と = content of recognition)
+・誰もが認めたのだ — everyone recognized [it] (のだ = explanatory/emphatic ending)
 
 王位[おうい]を継[つ]ぐ正式[せいしき]な世継[よつ]ぎとして、彼[かれ]は自[みずか]らの義務[ぎむ]を果[は]たす決意[けつい]をした。
 As the official heir to the throne, he resolved to fulfill his own duty.
+・王位を継ぐ正式な世継ぎとして — as the official heir who succeeds to the throne (継ぐ = inherit/succeed)
+・自らの義務を果たす — fulfill his own duty (自ら = oneself, formal; 義務を果たす = fulfill a duty)
+・決意をした — resolved / made a firm decision
 
 玉座[ぎょくざ]に座[すわ]るあの方[かた]は、体格[たいかく]も良[よ]く健康[けんこう]で、きっと長生[ながい]きするだろう。
 That person sitting on the throne has a good build and is healthy, so he will surely live a long life.
+・玉座に座るあの方は — that person sitting on the throne (あの方 = respectful "that person")
+・体格も良く健康で — has a good physique and is healthy
+・きっと長生きするだろう — will surely live a long life (だろう = probably / surely)
 
 「とはいえ、敵[てき]が攻[せ]めこむ可能性[かのうせい]は捨[す]てきれない」と側近[そっきん]が小[ちい]さく囁[ささや]いた。
 "Even so, we can't rule out the possibility of the enemy invading," the aide whispered softly.
+・とはいえ — even so / having said that
+・敵が攻めこむ可能性 — the possibility of the enemy invading (攻め込む = invade/march in)
+・捨てきれない — cannot completely rule out (～きれない = cannot fully do)
+・側近が小さく囁いた — the aide/confidant whispered softly
 
 国[くに]が滅[ほろ]びるかもしれないと想像[そうぞう]しているだけで、胸[むね]が苦[くる]しくなる。
 Just imagining that the country might perish makes my chest ache.
+・国が滅びるかもしれない — the country might perish / fall (かもしれない = might)
+・と想像しているだけで — just by imagining that... (だけで = just by)
+・胸が苦しくなる — my chest aches / feels tight with distress
 
 世界[せかい]を支配[しはい]し、他国[たこく]への侵略[しんりゃく]を企[くわだ]む全能[ぜんのう]の魔王[まおう]が復活[ふっかつ]した。
 The almighty Demon Lord, who schemes to rule the world and invade other countries, has been revived.
+・世界を支配し — ruling the world, and...
+・他国への侵略を企む — scheming the invasion of other countries (企む = plot/scheme)
+・全能の魔王が復活した — the almighty Demon Lord revived/resurrected
 
 事[こと]あるごとに厳[きび]しく教[おし]えこまれた言葉[ことば]を、戦[たたか]うたびに思[おも]い出[だ]す。
 Every time I fight, I remember the words that were strictly drilled into me at every opportunity.
+・事あるごとに — at every opportunity / whenever something happens
+・厳しく教えこまれた言葉 — words strictly drilled into me (教え込む passive = instilled deeply)
+・戦うたびに思い出す — remember every time I fight (たびに = each time)
 
 彼[かれ]は仲間[なかま]を守[まも]るために、迷[まよ]わず崖[がけ]から飛[と]び降[お]りた。
 In order to protect his comrades, he jumped off the cliff without hesitation.
+・仲間を守るために — in order to protect his comrades (ために = for the sake of)
+・迷わず — without hesitating (～ず = concise "without doing")
+・崖から飛び降りた — jumped down off the cliff
 
 群衆[ぐんしゅう]の温[あたた]かい眼差[まなざ]しの中[なか]で、彼女[かのじょ]は見事[みごと]に勝利[しょうり]を収[おさ]め、その実力[じつりょく]を認[みと]めた人々[ひとびと]から拍手[はくしゅ]が沸[わ]き起[お]こった。
 Under the warm gaze of the crowd, she achieved a splendid victory, and applause erupted from the people who recognized her ability.
+・群衆の温かい眼差しの中で — amid the warm gaze of the crowd
+・見事に勝利を収め — achieved a splendid victory (勝利を収める = win/achieve victory)
+・その実力を認めた人々から — from the people who recognized her ability
+・拍手が沸き起こった — applause erupted / broke out (沸き起こる = surge up)
 
 新緑[しんりょく]の季節[きせつ]に黄金色[こがねいろ]の麦畑[むぎばたけ]が広[ひろ]がり、足元[あしもと]にはスミレが点々[てんてん]と咲[さ]く。
 In the season of fresh greenery, golden wheat fields stretch out, and violets bloom here and there at our feet.
+・新緑の季節に — in the season of fresh young greenery
+・黄金色の麦畑が広がり — golden wheat fields stretch out
+・足元にはスミレが点々と咲く — at [our] feet, violets bloom scattered here and there (点々と = dotted/scattered)
 
 その花[はな]は幸福[こうふく]の象徴[しょうちょう]であり、平和[へいわ]を表[あらわ]す印[しるし]として大切[たいせつ]にされている。
 That flower is a symbol of happiness and is cherished as a sign representing peace.
+・幸福の象徴であり — is a symbol of happiness, and... (であり = formal/written "is and")
+・平和を表す印として — as a sign/emblem representing peace
+・大切にされている — is cherished / treasured (大切にする passive progressive)
 
 彼女[かのじょ]の瞳[ひとみ]が炎[ほのお]のように輝[かがや]く瞬間[しゅんかん]を、私[わたし]はこのうえなく美[うつく]しいと思[おも]った。
 I thought the moment her eyes shone like flames was supremely beautiful.
+・瞳が炎のように輝く瞬間 — the moment her eyes shine like flames
+・このうえなく美しい — supremely / incomparably beautiful (この上なく = nothing above this)
+・と思った — I thought [it was]
 
 いよいよ決戦[けっせん]の日[ひ]が近[ちか]づき、私[わたし]たちは装備[そうび]を調[ととの]えて出発[しゅっぱつ]を待[ま]った。
 The day of the decisive battle is finally approaching, and we prepared our gear and waited for departure.
+・いよいよ決戦の日が近づき — at last the day of the decisive battle approaches (いよいよ = finally/at last)
+・装備を調えて — getting our gear ready/in order (調える = prepare/arrange)
+・出発を待った — waited for departure
 
 唯一[ゆいいつ]定[さだ]められた運命[うんめい]に逆[さか]らい、彼女[かのじょ]は塔[とう]の最上階[さいじょうかい]にある部屋[へや]の錠[じょう]を開[あ]けた。
 Defying the sole ordained fate, she unlocked the room on the top floor of the tower.
+・唯一定められた運命に逆らい — defying the sole ordained fate (定める passive = decreed/ordained; 逆らう = defy)
+・塔の最上階にある部屋 — the room on the top floor of the tower
+・錠を開けた — unlocked the lock (錠 = lock)
 
 道化師[どうけし]のように振[ふ]る舞[ま]っていた彼[かれ]が、実[じつ]は裏[うら]で組織[そしき]を切[き]り回[まわ]す人物[じんぶつ]だとは知[し]らなかった。
 I didn't know that the man who acted like a jester was actually the person running the organization behind the scenes.
+・道化師のように振る舞っていた彼が — he, who had been acting like a jester (振る舞う = behave/act)
+・実は裏で組織を切り回す人物 — actually the person running the organization behind the scenes (切り回す = manage/run things)
+・だとは知らなかった — I had no idea that [he] was... (とは = emphasizes surprise)
 
 机[つくえ]に山積[やまづ]みになった書類[しょるい]を片付[かたづ]ける日々[ひび]にも、ようやく慣[な]れることができた。
 I was finally able to get used to the days of clearing away the documents piled up on my desk.
+・机に山積みになった書類 — documents piled up in mountains on the desk
+・片付ける日々にも — even to the days of clearing [them] away
+・ようやく慣れることができた — was finally able to get used to [it] (～ことができた = was able to)
 
 彼[かれ]の強[つよ]い疑問[ぎもん]を解[と]く鍵[かぎ]は、頭[あたま]から被[かぶ]ったフードの下[した]に隠[かく]されていた。
 The key to solving his strong doubt was hidden beneath the hood he had pulled over his head.
+・強い疑問を解く鍵 — the key to solving his strong doubt (疑問を解く = resolve a doubt)
+・頭から被ったフードの下に — beneath the hood pulled over his head (被る = pull over one's head)
+・隠されていた — was hidden (passive state)
