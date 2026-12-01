@@ -532,7 +532,7 @@ rt {
   </nav>
 
   <div id="session-tools">
-    <span class="text-[10px] font-mono font-bold text-indigo-400 bg-indigo-950/80 border border-indigo-800/60 px-1.5 py-0.5 rounded flex-shrink-0">v3.4</span>
+    <span class="text-[10px] font-mono font-bold text-indigo-400 bg-indigo-950/80 border border-indigo-800/60 px-1.5 py-0.5 rounded flex-shrink-0">v3.5</span>
   </div>
 </div>
 
@@ -887,7 +887,7 @@ rt {
 </div>
 
 <script>
-const CURRENT_VERSION = 'v3.4';
+const CURRENT_VERSION = 'v3.5';
 if (localStorage.getItem('installed_version') !== CURRENT_VERSION) {
   localStorage.setItem('installed_version', CURRENT_VERSION);
   location.reload(true);
@@ -1631,14 +1631,22 @@ function getPrioritizedDeck(excludeKey = null) {
     if (isOnCooldown(stats)) return false;
     return true;
   });
-  const seenDue = notOnCooldown.filter(s => {
+
+  const seenDue = [];
+  const unseen = [];
+  for (const s of notOnCooldown) {
     const stats = srsStats.get(s.key);
-    return forcedPriorityKeys.has(s.key) || (stats && (stats.cooldownStartedAt || (stats.currentViews || 0) > 0 || (stats.level || 0) > 0));
-  });
-  return (seenDue.length > 0 ? seenDue : notOnCooldown).sort((a, b) => cooldownEndsAt(srsStats.get(a.key)) - cooldownEndsAt(srsStats.get(b.key)));
+    const isSeenDue = forcedPriorityKeys.has(s.key) || (stats && (stats.cooldownStartedAt || (stats.currentViews || 0) > 0 || (stats.level || 0) > 0));
+    if (isSeenDue) seenDue.push(s);
+    else unseen.push(s);
+  }
+
+  seenDue.sort((a, b) => cooldownEndsAt(srsStats.get(a.key)) - cooldownEndsAt(srsStats.get(b.key)));
+  return [...seenDue, ...unseen];
 }
 
 function pickNewHand() {
+  currentHand = [];
   const priorityDeck = getPrioritizedDeck();
   if (priorityDeck.length === 0) return;
   currentHand = priorityDeck.slice(0, settings.handSize).map(s => s.key);
